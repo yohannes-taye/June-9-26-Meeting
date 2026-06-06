@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhD Progress Update — Literature Review, User Study Preparation, and Next Technical Pipeline</title>
+
+    <!-- Fonts: Crimson Pro (serif display) + Source Sans 3 (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===========================================
+           CSS CUSTOM PROPERTIES (THEME)
+           Minimal academic style — warm cream, charcoal, UoA blue accent
+           =========================================== */
+        :root {
+            --stage-bg: #f7f6f3;
+            --slide-bg: #f7f6f3;
+            --bg-primary: #f7f6f3;
+            --text-primary: #1c1c1c;
+            --text-secondary: #5a5a5a;
+            --text-tertiary: #888;
+            --accent: #003771;
+            --accent-light: #00509e;
+            --accent-bg: rgba(0, 55, 113, 0.06);
+            --accent-border: rgba(0, 55, 113, 0.15);
+            --divider: rgba(0, 0, 0, 0.08);
+            --card-bg: #ffffff;
+            --card-shadow: 0 1px 3px rgba(0,0,0,0.04);
+
+            --font-display: 'Crimson Pro', Georgia, serif;
+            --font-body: 'Source Sans 3', sans-serif;
+            --title-size: 72px;
+            --subtitle-size: 30px;
+            --body-size: 26px;
+            --small-size: 22px;
+
+            --slide-padding: 100px;
+            --content-gap: 28px;
+
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --duration-normal: 0.6s;
+        }
+
+        /* ===========================================
+           BASE RESET
+           =========================================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* ===========================================
+           FIXED 16:9 STAGE: MANDATORY BASE STYLES
+           =========================================== */
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: var(--stage-bg, #000);
+        }
+
+        .deck-viewport {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            background: var(--stage-bg, #000);
+        }
+
+        .deck-stage {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            transform-origin: 0 0;
+            background: var(--slide-bg, #fff);
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            display: block;
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+            background: var(--slide-bg, #fff);
+        }
+
+        .slide.active,
+        .slide.visible {
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 1;
+        }
+
+        img, video, canvas, svg {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .deck-controls {
+            position: fixed;
+            left: 50%;
+            bottom: 22px;
+            transform: translateX(-50%);
+            z-index: 1000;
+        }
+
+        @media print {
+            html, body { width: 1920px; height: auto; overflow: visible; background: #fff; }
+            .deck-viewport { position: static; overflow: visible; background: #fff; }
+            .deck-stage { position: static; width: auto; height: auto; transform: none !important; background: none; }
+            .slide { position: relative; display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; width: 1920px; height: 1080px; break-after: page; page-break-after: always; }
+            .slide:last-child { break-after: auto; page-break-after: auto; }
+            .deck-controls { display: none !important; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+        }
+
+        /* ===========================================
+           TYPOGRAPHY
+           =========================================== */
+        .slide {
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--text-primary);
+        }
+
+        /* ===========================================
+           SLIDE LAYOUTS
+           =========================================== */
+        .slide-inner {
+            padding: var(--slide-padding);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Title slide */
+        .title-slide .slide-inner {
+            justify-content: center;
+            align-items: flex-start;
+            padding-left: 140px;
+            padding-right: 140px;
+        }
+
+        .title-slide h1 {
+            font-size: 80px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 24px;
+            color: var(--accent);
+        }
+
+        .title-slide .subtitle {
+            font-size: 28px;
+            font-weight: 300;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .title-slide .meta {
+            font-size: 22px;
+            font-weight: 400;
+            color: var(--text-tertiary);
+            margin-top: 40px;
+        }
+
+        .title-slide .divider-line {
+            width: 80px;
+            height: 2px;
+            background: var(--accent);
+            margin: 28px 0;
+        }
+
+        .title-slide .agenda {
+            list-style: none;
+            padding: 0;
+            margin-top: 8px;
+        }
+
+        .title-slide .agenda li {
+            font-size: 23px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            padding: 6px 0;
+            border-bottom: 1px solid var(--divider);
+        }
+
+        .title-slide .agenda li:last-child {
+            border-bottom: none;
+        }
+
+        /* Content slide */
+        .content-slide .slide-header {
+            margin-bottom: 48px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--divider);
+        }
+
+        .content-slide h2 {
+            font-size: 52px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .content-slide .slide-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: var(--content-gap);
+        }
+
+        /* Bullet lists */
+        .bullet-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .bullet-list li {
+            font-size: var(--body-size);
+            font-weight: 400;
+            color: var(--text-primary);
+            padding: 10px 0 10px 28px;
+            position: relative;
+            line-height: 1.45;
+        }
+
+        .bullet-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 20px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0.5;
+        }
+
+        .bullet-list li strong {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .bullet-sub {
+            font-size: 22px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* Two-column layout */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            flex: 1;
+        }
+
+        .col-label {
+            font-family: var(--font-body);
+            font-size: 18px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        /* Pipeline diagram */
+        .pipeline {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .pipeline-step {
+            background: var(--card-bg);
+            border: 1px solid var(--accent-border);
+            border-radius: 8px;
+            padding: 14px 22px;
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--accent);
+            box-shadow: var(--card-shadow);
+        }
+
+        .pipeline-arrow {
+            font-size: 20px;
+            color: var(--text-tertiary);
+        }
+
+        /* PRISMA flow */
+        .prisma-flow {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .prisma-box {
+            background: var(--card-bg);
+            border: 1px solid var(--accent-border);
+            border-radius: 8px;
+            padding: 18px 24px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            min-width: 140px;
+        }
+
+        .prisma-box .num {
+            font-family: var(--font-display);
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+        }
+
+        .prisma-box .label {
+            font-size: 17px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .prisma-arrow {
+            font-size: 22px;
+            color: var(--text-tertiary);
+        }
+
+        /* Gap table */
+        .gap-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        .gap-table th {
+            font-family: var(--font-body);
+            font-size: 18px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            text-align: left;
+            padding: 12px 16px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .gap-table td {
+            font-size: 22px;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--divider);
+            vertical-align: top;
+            line-height: 1.4;
+        }
+
+        .gap-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .gap-table td:first-child {
+            font-weight: 500;
+            color: var(--text-primary);
+            width: 45%;
+        }
+
+        .gap-table td:last-child {
+            color: var(--text-secondary);
+        }
+
+        /* Status table */
+        .status-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .status-table th {
+            font-family: var(--font-body);
+            font-size: 17px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            text-align: left;
+            padding: 10px 14px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .status-table td {
+            font-size: 21px;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--divider);
+            vertical-align: top;
+            line-height: 1.35;
+        }
+
+        .status-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .badge-progress { background: rgba(0, 55, 113, 0.08); color: var(--accent); }
+        .badge-planning { background: rgba(200, 160, 50, 0.1); color: #8a6d1b; }
+        .badge-approved { background: rgba(40, 140, 70, 0.1); color: #1e7a3a; }
+
+        /* Question cards */
+        .question-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .question-list li {
+            font-size: 24px;
+            padding: 16px 24px;
+            background: var(--card-bg);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 6px 6px 0;
+            box-shadow: var(--card-shadow);
+            color: var(--text-primary);
+            line-height: 1.4;
+        }
+
+        /* Slide number */
+        .slide-number {
+            position: absolute;
+            bottom: 36px;
+            right: 56px;
+            font-family: var(--font-body);
+            font-size: 18px;
+            font-weight: 400;
+            color: var(--text-tertiary);
+        }
+
+        /* Section emphasis */
+        .emphasis {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 30px;
+            color: var(--text-secondary);
+            margin: 12px 0;
+            padding-left: 24px;
+            border-left: 3px solid var(--accent-border);
+        }
+
+        /* Five-block grid for findings — 3 top, 2 bottom centered */
+        .findings-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            flex: 1;
+            align-content: start;
+        }
+
+        .findings-row-bottom {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 66.666%;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .finding-card {
+            background: var(--card-bg);
+            border: 1px solid var(--accent-border);
+            border-top: 3px solid var(--accent);
+            border-radius: 2px 2px 8px 8px;
+            padding: 28px 24px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .finding-card h3 {
+            font-family: var(--font-body);
+            font-size: 19px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+
+        .finding-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .finding-card ul li {
+            font-size: 19px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+            padding: 5px 0 5px 16px;
+            position: relative;
+        }
+
+        .finding-card ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 13px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0.35;
+        }
+
+        /* ===========================================
+           ANIMATIONS
+           =========================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity var(--duration-normal) var(--ease-out-expo),
+                        transform var(--duration-normal) var(--ease-out-expo);
+        }
+
+        .slide.visible .reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal:nth-child(1) { transition-delay: 0.05s; }
+        .reveal:nth-child(2) { transition-delay: 0.12s; }
+        .reveal:nth-child(3) { transition-delay: 0.19s; }
+        .reveal:nth-child(4) { transition-delay: 0.26s; }
+        .reveal:nth-child(5) { transition-delay: 0.33s; }
+        .reveal:nth-child(6) { transition-delay: 0.40s; }
+        .reveal:nth-child(7) { transition-delay: 0.47s; }
+
+        .reveal-delay-1 { transition-delay: 0.15s !important; }
+        .reveal-delay-2 { transition-delay: 0.25s !important; }
+        .reveal-delay-3 { transition-delay: 0.35s !important; }
+        .reveal-delay-4 { transition-delay: 0.45s !important; }
+
+        /* Top decorative line */
+        .top-accent {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light), transparent 70%);
+        }
+    </style>
+</head>
+<body>
+    <div class="deck-viewport">
+        <main class="deck-stage" id="deckStage">
+
+            <!-- ===========================================
+                 SLIDE 1: TITLE / OVERVIEW
+                 =========================================== -->
+            <section class="slide title-slide active" aria-label="Title slide">
+                <!-- Speaker note: Today I want to give a short update on my PhD progress. I will cover the current status of my literature review, the possibility of developing it into a publishable paper, preparation for the phantom-based user study, ethics and milestone requirements, and the next technical direction for markerless tracking and registration. -->
+                <div class="top-accent"></div>
+                <div class="slide-inner">
+                    <h1 class="reveal">PhD Progress Update</h1>
+                    <p class="subtitle reveal">Literature Review, User Study Preparation, and Next Technical Pipeline</p>
+                    <div class="divider-line reveal"></div>
+                    <ul class="agenda reveal">
+                        <li>Literature review progress and key findings</li>
+                        <li>Potential publication plan for the review</li>
+                        <li>User study preparation</li>
+                        <li>Ethics and milestone status</li>
+                        <li>Next technical pipeline</li>
+                        <li>Support needed from the team</li>
+                    </ul>
+                    <p class="meta reveal">University of Auckland &middot; Supervisor Meeting &middot; June 2026</p>
+                </div>
+                <span class="slide-number">1</span>
+            </section>
+
+            <!-- ===========================================
+                 SLIDE 2: RESEARCH DIRECTION
+                 =========================================== -->
+            <section class="slide content-slide" aria-label="Research Direction">
+                <!-- Speaker note: The central problem is that soft tissue deformation breaks the relationship between the physical anatomy and the virtual guidance information. My PhD is focused on tracking and registration methods that can maintain this alignment during guidance tasks. -->
+                <div class="top-accent"></div>
+                <div class="slide-inner">
+                    <div class="slide-header reveal">
+                        <h2>Research Direction</h2>
+                    </div>
+                    <div class="slide-body">
+                        <p class="emphasis reveal">Maintaining reliable MR surgical guidance when soft tissue deforms.</p>
+                        <div class="pipeline reveal reveal-delay-1">
+                            <span class="pipeline-step">Soft tissue deformation</span>
+                            <span class="pipeline-arrow">&rarr;</span>
+                            <span class="pipeline-step">Surface sensing / tracking</span>
+                            <span class="pipeline-arrow">&rarr;</span>
+                            <span class="pipeline-step">Registration / update</span>
+                            <span class="pipeline-arrow">&rarr;</span>
+                            <span class="pipeline-step">MR guidance</span>
+                            <span class="pipeline-arrow">&rarr;</span>
+                            <span class="pipeline-step">Tumor localization</span>
+                        </div>
+                        <ul class="bullet-list" style="margin-top: 20px;">
+                            <li class="reveal reveal-delay-2"><strong>Problem:</strong> Soft-tissue deformation disrupts alignment between imaging data and physical anatomy</li>
+                            <li class="reveal reveal-delay-3"><strong>Goal:</strong> Improve real-time tracking and registration for MR surgical guidance</li>
+                            <li class="reveal reveal-delay-4"><strong>Current direction:</strong> Ultrasound-to-tumor guidance, silicone phantom, OptiTrack, Orbbec cameras, markerless tracking</li>
+                        </ul>
+                    </div>
+                </div>
+                <span class="slide-number">2</span>
+            </section>
+
+            <!-- ===========================================
+                 SLIDE 3: LITERATURE REVIEW PROGRESS
+                 =========================================== -->
+            <section class="slide content-slide" aria-label="Literature Review Progress">
+                <!-- Speaker note: The literature review is now a major part of my PhD progress. The draft follows a PRISMA 2020 structure with 3 research questions covering biomechanical inference from visual data, adaptive registration algorithms, and the impact of MR-based deformation visualization on surgeon performance. The search covered 4 databases from 2015 to 2026 and identified 1,064 records, ultimately including 55 studies, all synthesized in the current draft. The review covers sensing modalities, biomechanical modeling, registration strategies, validation, and MR/AR integration across surgical domains including liver, laparoscopic, neuro, and breast procedures. -->
+                <div class="top-accent"></div>
+                <div class="slide-inner">
+                    <div class="slide-header reveal">
+                        <h2>Literature Review Progress</h2>
+                    </div>
+                    <div class="slide-body">
+                        <p class="emphasis reveal" style="font-size: 23px; font-style: italic; margin-bottom: 8px;">
+                            &ldquo;Real-Time 3D Deformable Tracking of Soft Tissues for Mixed Reality Surgical Guidance: A Systematic Literature Review&rdquo;
+                        </p>
+                        <div class="two-col reveal reveal-delay-1" style="margin-bottom: 12px;">
+                            <div>
+                                <p class="col-label">Research Questions</p>
+                                <ul class="bullet-list" style="font-size: 21px;">
+                                    <li style="font-size: 21px;"><strong>RQ1:</strong> How can biomechanical deformation be inferred from non-invasive visual observations?</li>
+                                    <li style="font-size: 21px;"><strong>RQ2:</strong> How can adaptive registration maintain correspondence between preoperative models and live intraoperative data?</li>
+                                    <li style="font-size: 21px;"><strong>RQ3:</strong> To what extent does MR-based deformation visualization impact surgeon performance?</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="col-label">Review Themes</p>
+                                <ul class="bullet-list" style="font-size: 21px;">
+                                    <li style="font-size: 21px;">Sensing modalities (stereo, RGB-D, monocular, optical tracking)</li>
+                                    <li style="font-size: 21px;">Biomechanical modeling (FEM, mass-spring, learning-based surrogates)</li>
+                                    <li style="font-size: 21px;">Registration &amp; alignment strategies</li>
+                                    <li style="font-size: 21px;">Validation settings &amp; MR/AR integration</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="prisma-flow reveal reveal-delay-2">
+                            <div class="prisma-box" style="min-width: 180px;">
+                                <span class="num">1,064</span>
+                                <span class="label">Records identified</span>
+                                <span class="label" style="font-size: 14px; color: var(--text-tertiary); display: block; margin-top: 2px;">PubMed 99 &middot; IEEE 153 &middot; ACM 313 &middot; Scopus 499</span>
+                            </div>
+                            <span class="prisma-arrow">&rarr;</span>
+                            <div class="prisma-box">
+                                <span class="num">899</span>
+                                <span class="label">After deduplication</span>
+                            </div>
+                            <span class="prisma-arrow">&rarr;</span>
+                            <div class="prisma-box">
+                                <span class="num">115</span>
+                                <span class="label">Full texts assessed</span>
+                            </div>
+                            <span class="prisma-arrow">&rarr;</span>
+                            <div class="prisma-box" style="border-color: var(--accent); border-width: 2px;">
+                                <span class="num">55</span>
+                                <span class="label">Included &amp; synthesized</span>
+                            </div>
+                        </div>
+                        <p class="reveal reveal-delay-3" style="font-size: 19px; color: var(--text-tertiary); margin-top: 8px; text-align: center;">PRISMA 2020 &middot; Search period: 2015&ndash;2026 &middot; Surgical domains: liver, laparoscopic, neuro, breast</p>
+                    </div>
+                </div>
+                <span class="slide-number">3</span>
+            </section>
+
+            <!-- ===========================================
+                 SLIDE 4: KEY FINDINGS
+                 =========================================== -->
+            <section class="slide content-slide" aria-label="Key Findings">
+                <!-- Speaker note: The main finding is that the technology is technically promising, but not yet clinically mature. Many papers show that sensing, modeling, and registration can work in controlled settings, but the evidence for real surgical impact, usability, and clinical outcomes is still limited. -->
+                <div class="top-accent"></div>
+                <div class="slide-inner">
+                    <div class="slide-header reveal">
+                        <h2>Key Findings from the Literature</h2>
+                    </div>
+                    <div class="slide-body">
+                        <div class="findings-grid">
+                            <div class="finding-card reveal">
+                                <h3>Sensing</h3>
+                                <ul>
+                                    <li>Stereo/endoscopic vision and RGB-D cameras dominate</li>
+                                    <li>Stereo common in laparoscopic/MIS settings</li>
+                                    <li>RGB-D used in externally accessible or phantom studies</li>
+                                    <li>Monocular video, CT/MRI-derived models also appear</li>
+                                </ul>
+                            </div>
+                            <div class="finding-card reveal">
+                                <h3>Modeling</h3>
+                                <ul>
+                                    <li>FEM (co-rotational, biphasic, nonlinear elastic), mass-spring, PBD</li>
+                                    <li>Learning-based surrogates: 3&ndash;23 ms inference (100&ndash;500&times; faster than FEM)</li>
+                                    <li>0.07&ndash;2.78 mm RMSE for learned surrogates</li>
+                                    <li>Many validated only on synthetic or phantom data</li>
+                                </ul>
+                            </div>
+                            <div class="finding-card reveal">
+                                <h3>Registration</h3>
+                                <ul>
+                                    <li>ICP variants, coherent point drift, FEM-constrained registration</li>
+                                    <li>Rigid initialization + non-rigid refinement is common</li>
+                                    <li>End-to-end AR latency: 159&ndash;337 ms reported</li>
+                                </ul>
+                            </div>
+                            <div class="findings-row-bottom">
+                                <div class="finding-card reveal">
+                                    <h3>Validation</h3>
+                                    <ul>
+                                        <li>Phantom ~12, ex vivo ~8, in vivo ~8, simulation ~10 studies</li>
+                                        <li>TRE: 0.73&ndash;4.55 mm (phantom), 0.8&ndash;5.3 mm (ex/in vivo)</li>
+                                        <li>Metrics vary widely; cross-study comparison difficult</li>
+                                    </ul>
+                                </div>
+                                <div class="finding-card reveal">
+                                    <h3>Clinical Translation Gap</h3>
+                                    <ul>
+                                        <li>Only 7% of studies report formal user feedback</li>
+                                        <li>No study reports effects on complication rates or patient outcomes</li>
+                                        <li>Only 2 of 55 studies on breast procedures &mdash; major gap</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <span class="slide-number">4</span>
+            </section>
+
+            <!-- ===========================================
+                 SLIDE 5: EXAMPLE STUDY — ZARGARZADEH ET AL. 2024
+                 =========================================== -->
+            <section class="slide content-slide" aria-label="Example Study: AR-Based Tumor Localization">
+                <!-- Speaker note: This is one example of the types of studies included in the review. Zargarzadeh et al. developed an AR system integrated with the da Vinci Research Kit for breast surgery. They used a gelatin phantom with surface markers and an interpolation algorithm to track tumor movement during tissue deformation. The system achieved sub-centimeter accuracy, but was only tested under limited deformation. This is relevant because it is one of only two breast-specific studies in the review, and it highlights both the feasibility and the validation gaps in this area. -->
+                <div class="top-accent"></div>
+                <div class="slide-inner">
+                    <div class="slide-header reveal">
+                        <h2>Example Study: AR Tumor Localization in Breast Surgery</h2>
+                    </div>
+                    <div class="slide-body">
+                        <div class="two-col reveal reveal-delay-1">
+                            <div>
+                                <p class="col-label">Study Overview</p>
+                                <ul class="bullet-list" style="font-size: 21px;">
+                                    <li style="font-size: 21px;"><strong>Aim:</strong> Non-invasive AR system for robot-assisted breast surgery that tracks tumor position during real-time tissue deformation</li>
+                                    <li style="font-size: 21px;"><strong>Method:</strong> Distance-based weighted interpolation algorithm integrated with da Vinci Research Kit (dVRK) and Unity AR application</li>
+                                    <li style="font-size: 21px;"><strong>Setup:</strong> Gelatin breast phantom with 3D-printed tumor and 9 surface tracking markers</li>
+                                </ul>
+                                <p class="col-label" style="margin-top: 20px;">Key Results</p>
+                                <ul class="bullet-list" style="font-size: 21px;">
+                                    <li style="font-size: 21px;">Initial overlay accuracy: <strong>6.37 &plusmn; 1.23 mm</strong> distance error</li>
+                                    <li style="font-size: 21px;">RMSE under deformation: <strong>4.18&ndash;4.83 mm</strong> (near/mid/far from tumor)</li>
+                                    <li style="font-size: 21px;">Sub-centimeter tracking maintained during simulated deformation</li>
+                                </ul>
+                                <p style="font-size: 18px; color: var(--text-tertiary); margin-top: 16px; font-style: italic;">Limitation: Not tested under large deformations (phantom rupture risk)</p>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 16px;">
+                                <p class="col-label">System Framework</p>
+                                <div style="flex: 1; background: var(--accent-bg); border: 1px solid var(--accent-border); border-radius: 8px; display: flex; align-items: center; justify-content: center; min-height: 380px; overflow: hidden;">
+                                    <img src="images/image.png" alt="System framework: Surgical scene to marker tracking to interpolation algorithm to AR overlay on dVRK console" style="width: 100%; height: 100%; object-fit: contain; padding: 12px;">
+                                </div>
+                                <p style="font-size: 18px; color: var(--text-tertiary); text-align: right;">Zargarzadeh et al. (2024)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <span class="slide-number">5</span>
+            </section>
+
+            <!-- ===========================================
+                 SLIDE 6: HOW LIT REVIEW SUPPORTS PHD
+                 =========================================== -->
+            <section class="slide content-slide" aria-label="Literature gaps and PhD response">
+                <!-- Speaker note: The review is not only background work. It is helping define my research direction. The gaps around validation, user studies, markerless tracking, and ground truth are directly connected to the next stages of my PhD. -->
+                <div class="top-accent"></div>
+                <div class="slide-inner">
+                    <div class="slide-header reveal">
+                        <h2>How the Review Supports My PhD</h2>
+                    </div>
+                    <div class="slide-body">
+                        <table class="gap-table reveal reveal-delay-1">
+                            <thead>
+                                <tr>
+                                    <th>Literature Gap</th>
+                                    <th>How My PhD Responds</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Only 7% of studies report formal user feedback; no validated cognitive-load assessment</td>
+                                    <td>25-participant user study with usability questionnaires and NASA-TLX workload measures</td>
+                                </tr>
+                                <tr>
+                                    <td>Breast-region and tumor-guidance underexplored (2 of 55 studies)</td>
+                                    <td>Ultrasound-to-tumor guidance with silicone phantom, targeting breast-conserving surgery context</td>
+                                </tr>
+                                <tr>
+                                    <td>Markerless or less marker-dependent tracking approaches needed</td>
+                                    <td>Orbbec RGB-D camera pipeline for surface sensing without rigid-body markers</td>
+                                </tr>
+                                <tr>
+                                    <td>In vivo ground truth for deformable tissue is rare; validation mostly phantom/simulation</td>
+                                    <td>Embedded tumor phantom with multiple ground-truth strategies (CT, OptiTrack, US, CAD)</td>
+                                </tr>
+                                <tr>
+                                    <td>Few end-to-end acquisition-to-display latency reports</td>
+                                    <td>Full pipeline latency measurement from Orbbec capture to MR display</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <span class="slide-number">6</span>
+            </section>
+
+            <!-- ===========================================
+                 SLIDE 7: PUBLICATION PLAN
+                 =========================================== -->
+            <section class="slide content-slide" aria-label="Publication Plan">
+                <!-- Speaker note: I would like supervisor feedback on whether this review can become a publication. The draft already has a strong technical basis, but it needs cleanup, consistency, and a clearer publication strategy. -->
+                <div class="top-accent"></div>
+                <div class="slide-inner">
+                    <div class="slide-header reveal">
+                        <h2>Potential Literature Review Publication</h2>
+                    </div>
+                    <div class="slide-body">
+                        <div class="two-col">
+                            <div>
+                                <p class="col-label reveal">Draft Status (Sections Complete)</p>
+                                <ul class="bullet-list">
+                                    <li class="reveal reveal-delay-1"><strong>Complete:</strong> Abstract, Introduction, Methods (PRISMA protocol, eligibility, search strategy, data extraction schema)</li>
+                                    <li class="reveal reveal-delay-2"><strong>Complete:</strong> Results (sensing modalities, biomechanical modeling, registration, validation, real-time performance, MR/AR integration)</li>
+                                    <li class="reveal reveal-delay-3"><strong>Complete:</strong> Discussion (principal findings, strengths, limitations, gaps, future directions) and Conclusion</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="col-label reveal">Work Needed Before Submission</p>
+                                <ul class="bullet-list">
+                                    <li class="reveal reveal-delay-1">Refine and strengthen synthesis across all 55 included studies</li>
+                                    <li class="reveal reveal-delay-2">Add final PRISMA flow diagram with full-text exclusion reasons</li>
+                                    <li class="reveal reveal-delay-3">Complete publication trends and geographic distribution sections</li>
+                                    <li class="reveal reveal-delay-4">Clarify framing (systematic vs. scoping vs. technical review) and identify venue</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <span class="slide-number">7</span>
+            </section>
+
+            <!-- ===========================================
+                 SLIDE 8: USER STUDY PREPARATION
+                 =========================================== -->
+            <section class="slide content-slide" aria-label="User Study Preparation">
+                <!-- Speaker note: The practical experimental progress is focused on preparing the user study based on Max's previous ultrasound-to-tumor guidance work. I have revised the software and want to plan a 25-participant study that can become a strong research output, potentially for IEEE VR 2027. -->
+                <div class="top-accent"></div>
+                <div class="slide-inner">
+                    <div class="slide-header reveal">
+                        <h2>User Study Preparation</h2>
+                    </div>
+                    <div class="slide-body">
+                        <p class="emphasis reveal">Taking over and extending Max&rsquo;s ultrasound-to-tumor guidance work.</p>
+                        <div class="pipeline reveal reveal-delay-1">
+                            <span class="pipeline-step">Participant task</span>
+                            <span class="pipeline-arrow">&rarr;</span>
+                            <span class="pipeline-step">Ultrasound guidance</span>
+                            <span class="pipeline-arrow">&rarr;</span>
+                            <span class="pipeline-step">Silicone phantom</span>
+                            <span class="pipeline-arrow">&rarr;</span>
+                            <span class="pipeline-step">OptiTrack tracking</span>
+                            <span class="pipeline-arrow">&rarr;</span>
+                            <span class="pipeline-step">Performance metrics</span>
+                        </div>
+                        <div class="two-col reveal reveal-delay-2" style="margin-top: 20px;">
+                            <div>
+                                <p class="col-label">Study Plan</p>
+                                <ul class="bullet-list">
+                                    <li>~25 participants</li>
+                                    <li>Software revised from previous version</li>
+                                    <li>Publication target: IEEE VR 2027</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="col-label">Evaluation Metrics</p>
+                                <ul class="bullet-list">
+                                    <li>Tumor localization &amp; guidance accuracy</li>
+                                    <li>Task completion time, path deviation</li>
+                                    <li>Usability, confidence, cognitive workload</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <span class="slide-number">8</span>
+            </section>
+
+            <!-- ===========================================
+                 SLIDE 9: ETHICS & MILESTONES
+                 =========================================== -->
+            <section class="slide content-slide" aria-label="Ethics and Milestone Status">
+                <!-- Speaker note: I also want to update the team on my milestone requirements. The literature review, ethics, user study preparation, and technical pipeline are all moving forward, but I need advice on what should be prioritized for the next milestone and what evidence I should prepare. -->
+                <div class="top-accent"></div>
+                <div class="slide-inner">
+                    <div class="slide-header reveal">
+                        <h2>Ethics and Milestone Status</h2>
+                    </div>
+                    <div class="slide-body">
+                        <table class="status-table reveal reveal-delay-1">
+                            <thead>
+                                <tr>
+                                    <th style="width: 28%;">Item</th>
+                                    <th style="width: 30%;">Status</th>
+                                    <th>Next Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Literature review</td>
+                                    <td><span class="status-badge badge-progress">In progress</span></td>
+                                    <td>Complete synthesis; prepare publication plan</td>
+                                </tr>
+                                <tr>
+                                    <td>Ethics</td>
+                                    <td><span class="status-badge badge-approved">Approved (includes my name)</span></td>
+                                    <td>Confirm scope and coverage</td>
+                                </tr>
+                                <tr>
+                                    <td>User study</td>
+                                    <td><span class="status-badge badge-progress">Preparing</span></td>
+                                    <td>Finalize protocol, metrics, participant plan</td>
+                                </tr>
+                                <tr>
+                                    <td>Technical pipeline</td>
+                                    <td><span class="status-badge badge-planning">Planning</span></td>
+                                    <td>Build initial pipeline; solve ground-truth strategy</td>
+                                </tr>
+                                <tr>
+                                    <td>Human ethics</td>
+                                    <td><span class="status-badge badge-planning">Needs preparation</span></td>
+                                    <td>Start application planning early</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <span class="slide-number">9</span>
+            </section>
+
+            <!-- ===========================================
+                 SLIDE 10: NEXT TECHNICAL PIPELINE
+                 =========================================== -->
+            <section class="slide content-slide" aria-label="Next Technical Pipeline">
+                <!-- Speaker note: The next technical stage is markerless tracking and registration. I want to use Orbbec cameras to track the phantom surface, but the main challenge is how to establish ground truth for the internal tumor. I have considered EM tracking, but I am not sure if it is feasible or whether there are better approaches. -->
+                <div class="top-accent"></div>
+                <div class="slide-inner">
+                    <div class="slide-header reveal">
+                        <h2>Next: Markerless Tracking &amp; Registration</h2>
+                    </div>
+                    <div class="slide-body">
+                        <div class="pipeline reveal reveal-delay-1">
+                            <span class="pipeline-step">Orbbec camera</span>
+                            <span class="pipeline-arrow">&rarr;</span>
+                            <span class="pipeline-step">Point cloud / depth</span>
+                            <span class="pipeline-arrow">&rarr;</span>
+                            <span class="pipeline-step">Surface registration</span>
+                            <span class="pipeline-arrow">&rarr;</span>
+                            <span class="pipeline-step">Tumor estimate</span>
+                            <span class="pipeline-arrow">&rarr;</span>
+                            <span class="pipeline-step">MR guidance display</span>
+                        </div>
+                        <div class="two-col reveal reveal-delay-2" style="margin-top: 24px;">
+                            <div>
+                                <p class="col-label">Main Challenge: Ground Truth</p>
+                                <p style="font-size: 22px; color: var(--text-secondary); line-height: 1.5;">
+                                    The embedded tumor is not externally visible. The review found that in vivo ground truth for deformable tissue is rare &mdash; validation is concentrated in phantom (~12 studies) and in-silico (~6 studies) settings.
+                                </p>
+                                <p style="font-size: 21px; color: var(--text-secondary); margin-top: 14px; line-height: 1.5;">
+                                    <strong style="color: var(--text-primary);">EM tracking</strong> is one idea, but concerns: calibration complexity, interference from surrounding equipment, multi-coordinate-frame integration.
+                                </p>
+                            </div>
+                            <div>
+                                <p class="col-label">Alternative Ground-Truth Options</p>
+                                <ul class="bullet-list" style="font-size: 21px;">
+                                    <li style="font-size: 21px;">CT/MRI scan of phantom for tumor geometry</li>
+                                    <li style="font-size: 21px;">OptiTrack-tracked probes for reference points</li>
+                                    <li style="font-size: 21px;">Ultrasound localization vs. known geometry</li>
+                                    <li style="font-size: 21px;">Manufacturer CAD / fiducial markers</li>
+                                </ul>
+                                <p class="col-label" style="margin-top: 16px;">Literature Benchmark</p>
+                                <p style="font-size: 20px; color: var(--text-secondary); line-height: 1.4;">
+                                    Reviewed systems report TRE of 0.73&ndash;4.55 mm (phantom) and end-to-end latency of 159&ndash;337 ms &mdash; targets to match or improve.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <span class="slide-number">10</span>
+            </section>
+
+            <!-- ===========================================
+                 SLIDE 11: DISCUSSION & QUESTIONS
+                 =========================================== -->
+            <section class="slide content-slide" aria-label="Discussion and Questions">
+                <!-- Speaker note: I have realized through casual conversations that other people may be working on closely related problems. I want to ask the team what resources already exist so that I can build on them rather than starting from zero. These are the main questions I would like supervisor input on. I want to leave time for discussion. -->
+                <div class="top-accent"></div>
+                <div class="slide-inner">
+                    <div class="slide-header reveal">
+                        <h2>Discussion &amp; Questions</h2>
+                    </div>
+                    <div class="slide-body">
+                        <div class="two-col reveal reveal-delay-1">
+                            <div>
+                                <p class="col-label">Resources Needed</p>
+                                <ul class="bullet-list" style="font-size: 21px;">
+                                    <li style="font-size: 21px;">Existing codebases (MR guidance, tracking, OptiTrack, Orbbec, registration)</li>
+                                    <li style="font-size: 21px;">Datasets, phantom scans, hardware setups, calibration procedures</li>
+                                    <li style="font-size: 21px;">Previous ethics documents, study protocols, Max&rsquo;s prior results</li>
+                                    <li style="font-size: 21px;">Related student projects or group members on similar problems</li>
+                                    <li style="font-size: 21px;">Commercial landscape: what companies/products currently offer XR-based surgical planning for breast conservation?</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="col-label">Questions for Supervisors</p>
+                                <ul class="bullet-list" style="font-size: 21px;">
+                                    <li style="font-size: 21px;">Is the literature review suitable for publication? Which venue and framing?</li>
+                                    <li style="font-size: 21px;">Is the 25-participant user study reasonable? Is IEEE VR 2027 a suitable target?</li>
+                                    <li style="font-size: 21px;">Best ground-truth strategy for the embedded tumor in the phantom?</li>
+                                    <li style="font-size: 21px;">Is EM tracking worth exploring, or are there better approaches?</li>
+                                    <li style="font-size: 21px;">What existing group resources should I use before building from scratch?</li>
+                                    <li style="font-size: 21px;">When should we begin the human ethics application?</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <span class="slide-number">11</span>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===========================================
+         INLINE EDITING
+         =========================================== -->
+    <div class="edit-hotzone"></div>
+    <button class="edit-toggle" id="editToggle" title="Edit mode (E)">&#9998;</button>
+
+    <style>
+        .edit-hotzone {
+            position: fixed; top: 0; left: 0;
+            width: 80px; height: 80px;
+            z-index: 10000;
+            cursor: pointer;
+        }
+        .edit-toggle {
+            position: fixed; top: 16px; left: 16px;
+            width: 40px; height: 40px;
+            border: 1px solid var(--divider);
+            border-radius: 6px;
+            background: var(--card-bg);
+            font-size: 18px;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 10001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .edit-toggle.show,
+        .edit-toggle.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .edit-toggle.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+    </style>
+
+    <!-- ===========================================
+         PROGRESS BAR
+         =========================================== -->
+    <div class="progress-bar" id="progressBar" style="
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        height: 3px;
+        background: var(--accent);
+        opacity: 0.4;
+        transition: width 0.3s ease;
+        z-index: 999;
+    "></div>
+
+    <script>
+        /* ===========================================
+           SLIDE PRESENTATION CONTROLLER
+           =========================================== */
+        class SlidePresentation {
+            constructor() {
+                this.slides = document.querySelectorAll('.slide');
+                this.currentSlide = 0;
+                this.stage = document.getElementById('deckStage');
+                this.progressBar = document.getElementById('progressBar');
+                this.setupStageScale();
+                this.setupKeyboardNav();
+                this.setupTouchNav();
+                this.setupMouseWheel();
+                this.showSlide(0);
+            }
+
+            setupStageScale() {
+                const scale = () => {
+                    const factor = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+                    const x = (window.innerWidth - 1920 * factor) / 2;
+                    const y = (window.innerHeight - 1080 * factor) / 2;
+                    this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+                };
+                scale();
+                window.addEventListener('resize', scale);
+            }
+
+            setupKeyboardNav() {
+                document.addEventListener('keydown', (e) => {
+                    if (e.target.getAttribute('contenteditable')) return;
+                    switch (e.key) {
+                        case 'ArrowRight':
+                        case 'ArrowDown':
+                        case ' ':
+                        case 'PageDown':
+                            e.preventDefault();
+                            this.next();
+                            break;
+                        case 'ArrowLeft':
+                        case 'ArrowUp':
+                        case 'PageUp':
+                            e.preventDefault();
+                            this.prev();
+                            break;
+                        case 'Home':
+                            e.preventDefault();
+                            this.showSlide(0);
+                            break;
+                        case 'End':
+                            e.preventDefault();
+                            this.showSlide(this.slides.length - 1);
+                            break;
+                    }
+                });
+            }
+
+            setupTouchNav() {
+                let startX = 0;
+                let startY = 0;
+                document.addEventListener('touchstart', (e) => {
+                    startX = e.touches[0].clientX;
+                    startY = e.touches[0].clientY;
+                }, { passive: true });
+                document.addEventListener('touchend', (e) => {
+                    const dx = e.changedTouches[0].clientX - startX;
+                    const dy = e.changedTouches[0].clientY - startY;
+                    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50) {
+                        dx < 0 ? this.next() : this.prev();
+                    }
+                }, { passive: true });
+            }
+
+            setupMouseWheel() {
+                let wheelTimeout;
+                document.addEventListener('wheel', (e) => {
+                    e.preventDefault();
+                    clearTimeout(wheelTimeout);
+                    wheelTimeout = setTimeout(() => {
+                        e.deltaY > 0 ? this.next() : this.prev();
+                    }, 50);
+                }, { passive: false });
+            }
+
+            next() { this.showSlide(this.currentSlide + 1); }
+            prev() { this.showSlide(this.currentSlide - 1); }
+
+            showSlide(index) {
+                this.currentSlide = Math.max(0, Math.min(index, this.slides.length - 1));
+                this.slides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === this.currentSlide);
+                    slide.classList.toggle('visible', i === this.currentSlide);
+                });
+                const progress = ((this.currentSlide) / (this.slides.length - 1)) * 100;
+                this.progressBar.style.width = progress + '%';
+            }
+        }
+
+        const presentation = new SlidePresentation();
+
+        /* ===========================================
+           INLINE EDITOR
+           =========================================== */
+        class InlineEditor {
+            constructor() {
+                this.isActive = false;
+                this.toggle = document.getElementById('editToggle');
+            }
+
+            toggleEditMode() {
+                this.isActive = !this.isActive;
+                this.toggle.classList.toggle('active', this.isActive);
+                if (this.isActive) {
+                    this.toggle.classList.add('show');
+                }
+                document.querySelectorAll('.slide h1, .slide h2, .slide h3, .slide p, .slide li, .slide td, .slide span.label').forEach(el => {
+                    el.contentEditable = this.isActive;
+                    el.style.outline = this.isActive ? '1px dashed rgba(0,55,113,0.2)' : 'none';
+                    el.style.cursor = this.isActive ? 'text' : '';
+                });
+            }
+        }
+
+        const editor = new InlineEditor();
+
+        document.getElementById('editToggle').addEventListener('click', () => editor.toggleEditMode());
+
+        const hotzone = document.querySelector('.edit-hotzone');
+        const editToggle = document.getElementById('editToggle');
+        let hideTimeout = null;
+
+        hotzone.addEventListener('mouseenter', () => {
+            clearTimeout(hideTimeout);
+            editToggle.classList.add('show');
+        });
+        hotzone.addEventListener('mouseleave', () => {
+            hideTimeout = setTimeout(() => {
+                if (!editor.isActive) editToggle.classList.remove('show');
+            }, 400);
+        });
+        editToggle.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
+        editToggle.addEventListener('mouseleave', () => {
+            hideTimeout = setTimeout(() => {
+                if (!editor.isActive) editToggle.classList.remove('show');
+            }, 400);
+        });
+        hotzone.addEventListener('click', () => editor.toggleEditMode());
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.key === 'e' || e.key === 'E') && !e.target.getAttribute('contenteditable')) {
+                editor.toggleEditMode();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+Create a 5–10 minute PhD progress update presentation for my supervisors.
+Audience:
+My PhD supervisors. The tone should be academic, clear, straightforward, and progress-focused. This is not a final defense; it is a supervisor update meeting.
+Presentation goal:
+Summarize my current PhD progress, including:
+Literature review progress and key findings.
+Potential plan to publish the literature review.
+Preparation for a user study based on Max’s previous ultrasound-to-tumor guidance work.
+Ethics status.
+Current milestone requirement status.
+Next technical pipeline for markerless tracking and registration.
+Questions and support needed from the supervisory team.
+Recommended slide count:
+Use around 9 slides. The presentation should fit 5–10 minutes.
+Preferred slide style:
+Professional academic style. Use clean diagrams, simple tables, and concise bullet points. Avoid overcrowded slides. Include speaker notes for each slide.
+Presentation title:
+“PhD Progress Update: Literature Review, User Study Preparation, and Next Technical Pipeline”
+Key project context:
+My PhD focuses on mixed reality surgical guidance, especially soft-tissue deformation, real-time tracking, registration, and tumor guidance. The core technical problem is that soft tissue deforms during surgery, so preoperative or planned image data may no longer align with the real anatomy. My research direction is about maintaining accurate spatial alignment between the patient/phantom anatomy, imaging data, tracking data, and mixed reality guidance visualization.
+Important terminology:
+Use “phantom,” not “phanthom.”
+Use “silicone phantom” if referring to the physical phantom.
+Use “OptiTrack” for the optical tracking system.
+Use “Orbbec cameras” for the markerless tracking pipeline.
+Use “mixed reality” or “MR” consistently.
+Slide 1: Title / Overview
+Title:
+PhD Progress Update
+Content:
+Literature review progress and key findings
+Potential publication plan for the review
+User study preparation
+Ethics and milestone status
+Next technical pipeline
+Support needed from the team
+Speaker note:
+Today I want to give a short update on my PhD progress. I will cover the current status of my literature review, the possibility of developing it into a publishable paper, preparation for the phantom-based user study, ethics and milestone requirements, and the next technical direction for markerless tracking and registration.
+Slide 2: Current Research Direction
+Title:
+Research Direction
+Core message:
+My PhD focuses on maintaining reliable MR surgical guidance when soft tissue deforms.
+Suggested visual:
+A simple pipeline diagram:
+Soft tissue deformation → surface sensing/tracking → registration/update → MR guidance → tumor localization
+Content:
+Problem: soft-tissue deformation disrupts alignment between imaging data and physical anatomy.
+Goal: improve real-time tracking and registration for MR surgical guidance.
+Current experimental direction: ultrasound-to-tumor guidance, silicone phantom, OptiTrack, Orbbec cameras, markerless tracking, and phantom registration.
+Long-term direction: improve guidance accuracy, usability, and validation for surgical-style tasks.
+Speaker note:
+The central problem is that soft tissue deformation breaks the relationship between the physical anatomy and the virtual guidance information. My PhD is focused on tracking and registration methods that can maintain this alignment during guidance tasks.
+Slide 3: Literature Review Progress
+Title:
+Literature Review Progress
+Literature review title:
+“Real-Time 3D Deformable Tracking of Soft Tissues for Mixed Reality Surgical Guidance: A Systematic Literature Review”
+Current review scope:
+Surface-driven real-time 3D deformable tracking
+Soft tissues
+Mixed reality / augmented reality surgical guidance
+Sensing, biomechanical modeling, registration, validation, and workflow integration
+Important numbers from the draft:
+Search period: 2015–2026
+Databases: PubMed, IEEE Xplore, ACM Digital Library, Scopus
+Initial records identified: 1,064
+PubMed: 99
+IEEE Xplore: 153
+ACM Digital Library: 313
+Scopus: 499
+Records after deduplication and filtering: 899
+Full-text PDFs assessed: 115
+Studies included: 57
+Current draft synthesizes 31 studies, with remaining studies to be incorporated in the next revision.
+The review follows PRISMA 2020 guidelines.
+Suggested visual:
+A simplified PRISMA-style flow:
+1,064 records → 899 screened → 115 full texts → 57 included → 31 currently synthesized in draft
+Speaker note:
+The literature review is now a major part of my PhD progress. The draft follows a PRISMA-based structure and currently includes a broad search from 2015 to 2026. The final evidence base includes 57 studies, although the current written synthesis still needs to incorporate the remaining studies consistently.
+Slide 4: Key Findings from the Literature
+Title:
+Key Findings from the Literature
+Use 4–5 blocks:
+Sensing
+Modeling
+Registration
+Validation
+Clinical translation gap
+Detailed content:
+Sensing:
+Stereo/endoscopic vision and RGB-D/depth cameras are widely used for surface observation.
+Monocular video, optical tracking, ultrasound, CT/MRI-derived models, and multimodal approaches also appear.
+Stereo/endoscopic approaches are common in laparoscopic and minimally invasive surgery.
+RGB-D/depth sensing is more common in externally accessible or controlled settings, such as breast or liver phantom studies.
+Optical tracking is often used for spatial registration, instrument localization, or validation rather than dense surface imaging.
+Modeling:
+FEM, mass-spring models, position-based dynamics, embedded models, and learning-based surrogates are used.
+FEM and physics-based models are strongest when surface observations need to be propagated into internal tissue deformation.
+Learning-based models, including CNNs, U-Nets, GNNs, and PointNet-style approaches, can accelerate deformation estimation.
+Some learning-based methods report millisecond-level inference, but many are validated mostly on synthetic, phantom, or controlled data.
+Registration:
+Common approaches include ICP variants, coherent point drift, biomechanically constrained registration, SLAM/dense reconstruction, marker-based tracking, and markerless or hybrid pipelines.
+Many systems combine rigid initialization with non-rigid refinement.
+Registration is often accurate under controlled conditions but less proven in real clinical workflows with occlusion, tool interaction, tissue cutting, blood, smoke, and limited field of view.
+Validation:
+Validation is dominated by phantom, ex vivo, in silico, and limited in vivo studies.
+Accuracy is often reported as TRE, RMSE, surface distance, Hausdorff distance, Dice score, latency, or fps.
+Many studies report millimeter-scale performance, but comparisons are difficult because validation settings and metrics differ.
+Clinical translation gap:
+Technical feasibility is relatively strong.
+Clinical-outcome evidence remains weak.
+User studies, surgeon feedback, validated cognitive-load measures, patient-level outcomes, and prospective trials are limited.
+The review identifies a need for stronger human factors assessment and workflow validation.
+Speaker note:
+The main finding is that the technology is technically promising, but not yet clinically mature. Many papers show that sensing, modeling, and registration can work in controlled settings, but the evidence for real surgical impact, usability, and clinical outcomes is still limited.
+Slide 5: Why the Literature Review Matters for My PhD
+Title:
+How the Literature Review Supports My PhD Direction
+Core message:
+The review identifies research gaps that align directly with my planned PhD work.
+Content:
+Research gaps from the review:
+Lack of robust clinical and user-facing validation.
+Limited standardized benchmarking across systems.
+Limited evidence on human factors and cognitive load.
+Limited end-to-end acquisition-to-display latency reporting.
+Underexplored breast-region and tumor-guidance applications.
+Difficulty establishing internal ground truth for deformable soft tissue.
+Need for markerless or less marker-dependent tracking approaches.
+Need for robust surface-to-volume registration under partial observation.
+Link to my work:
+My planned phantom/user study addresses the validation and user-study gap.
+The ultrasound-to-tumor guidance task connects to tumor localization and MR guidance.
+Markerless tracking with Orbbec cameras connects to the need for practical surface sensing.
+The embedded tumor in the phantom reflects the broader ground-truth challenge identified in the literature.
+The planned human ethics preparation connects to the clinical/user-facing validation gap.
+Suggested visual:
+Two-column table:
+“Literature gap” → “How my PhD responds”
+Speaker note:
+The review is not only background work. It is helping define my research direction. The gaps around validation, user studies, markerless tracking, and ground truth are directly connected to the next stages of my PhD.
+Slide 6: Potential Literature Review Publication Plan
+Title:
+Potential Publication of the Literature Review
+Core message:
+I would like to develop the literature review into a publishable paper.
+Content:
+Current status:
+Draft literature review exists.
+Broad systematic search has been completed.
+Main technical themes have been identified.
+Current draft still needs refinement before submission.
+Potential contribution:
+A structured taxonomy of sensing, modeling, registration, validation, and MR/AR integration methods.
+A comparison of surface-driven deformable tracking methods for MR surgical guidance.
+A clear gap analysis showing that technical feasibility is stronger than clinical validation.
+Identification of opportunities for phantom-based validation, markerless tracking, breast/tumor guidance, and human factors evaluation.
+Work needed before publication:
+Complete synthesis of all 57 included studies.
+Fix consistency between “57 included studies” and “31 currently synthesized.”
+Complete unfinished sections such as publication trends and geographic distribution.
+Add final PRISMA flow diagram and full-text exclusion reasons.
+Clarify whether the paper should be framed as a systematic review, scoping review, or technical narrative review.
+Improve figures and tables.
+Strengthen the argument for novelty and contribution.
+Identify a suitable publication venue.
+Questions for supervisors:
+Is this review suitable for publication?
+Should it be framed as systematic, scoping, or technical review?
+Which venue should I target?
+What additional analysis would make it publishable?
+Speaker note:
+I would like supervisor feedback on whether this review can become a publication. The draft already has a strong technical basis, but it needs cleanup, consistency, and a clearer publication strategy.
+Slide 7: User Study Preparation
+Title:
+User Study Preparation: Ultrasound-to-Tumor Guidance
+Core message:
+I am preparing to take over and extend Max’s previous work.
+Context:
+I am taking over from Max’s work on ultrasound-to-tumor guidance.
+The study uses a silicone phantom.
+The setup uses the OptiTrack system.
+I have made revisions to the software.
+I am planning a study with approximately 25 participants.
+The longer-term target is to shape this work toward IEEE VR 2027.
+Suggested workflow visual:
+Participant task → ultrasound guidance → silicone phantom → OptiTrack tracking → software system → performance metrics
+Content:
+Current focus: preparing the experimental system and study workflow.
+Software: revised from previous version; current changes should be summarized visually if possible.
+Study plan: 25 participants.
+Evaluation direction: task performance, accuracy, completion time, usability, confidence, workload, and system feedback.
+Publication target: IEEE VR 2027, depending on study design and results.
+Possible metrics to include:
+Tumor localization accuracy
+Needle/probe guidance accuracy
+Task completion time
+Number of attempts or corrections
+Path deviation
+User confidence
+Usability questionnaire
+Cognitive workload, possibly NASA-TLX if appropriate
+Qualitative feedback
+Speaker note:
+The practical experimental progress is focused on preparing the user study based on Max’s previous ultrasound-to-tumor guidance work. I have revised the software and want to plan a 25-participant study that can become a strong research output, potentially for IEEE VR 2027.
+Slide 8: Ethics and Milestone Requirements
+Title:
+Ethics and Milestone Status
+Core message:
+The ethics and milestone requirements are progressing, but I need to align the next steps with the supervisors.
+Ethics status:
+A recently approved ethics application now includes my name.
+I plan to use this approved ethics for the current preparation where applicable.
+Need to confirm what study activities are covered under this ethics approval.
+Need to prepare for future human ethics application if the next user study or clinical-style evaluation requires it.
+Milestone status:
+Include a simple status table:
+Literature review
+Status: Draft in progress; potential publication output.
+Next action: Complete synthesis, refine structure, prepare publication plan.
+Ethics
+Status: Recently approved ethics includes my name.
+Next action: Confirm scope and usage.
+User study preparation
+Status: Taking over Max’s ultrasound-to-tumor guidance setup; software revised.
+Next action: Finalize protocol, metrics, and participant plan.
+Technical pipeline
+Status: Planning markerless tracking and registration with Orbbec cameras and purchased phantoms.
+Next action: Build initial pipeline and solve ground-truth strategy.
+Human ethics
+Status: Needs preparation.
+Next action: Start application planning early.
+Speaker note:
+I also want to update the team on my milestone requirements. The literature review, ethics, user study preparation, and technical pipeline are all moving forward, but I need advice on what should be prioritized for the next milestone and what evidence I should prepare.
+Slide 9: Next Technical Pipeline
+Title:
+Next Technical Pipeline: Markerless Tracking and Registration
+Core message:
+The next technical stage is to build an initial markerless tracking and registration pipeline using Orbbec cameras and the purchased phantoms.
+Planned pipeline:
+Use Orbbec cameras to capture the phantom surface.
+Reconstruct or track the 3D surface.
+Register the live surface to a preoperative/known phantom model.
+Estimate or maintain the position of the embedded tumor.
+Visualize guidance information in the MR system.
+Evaluate accuracy against a ground-truth reference.
+Suggested visual:
+Orbbec camera → point cloud/depth map → surface registration → tumor estimate → MR guidance display
+Main technical challenge:
+The embedded tumor inside the phantom is not externally visible, so establishing ground truth is difficult.
+Current possible idea:
+Consider electromagnetic tracking to help establish ground truth.
+This is only an early idea and feasibility is uncertain.
+Concerns about EM tracking:
+Calibration complexity.
+Potential interference from surrounding equipment.
+Sensor placement difficulty inside or near the phantom.
+Need to integrate EM coordinate frames with camera, OptiTrack, ultrasound, and MR coordinate systems.
+May introduce new sources of error.
+Alternative ground-truth possibilities to ask supervisors about:
+CT or MRI scan of the phantom to obtain tumor geometry.
+Use OptiTrack-tracked tools or probes to define reference points.
+Use ultrasound to localize the embedded tumor and compare against known phantom geometry.
+Use fiducial markers built into or attached to the phantom.
+Use a mechanical jig or calibrated pointer to sample known reference points.
+Use manufacturer-provided phantom CAD/geometry if available.
+Use controlled phantom placement with known coordinate transforms.
+Use repeated scans to build a reference model.
+Questions for supervisors:
+What is the most feasible way to establish ground truth for the embedded tumor?
+Is EM tracking worth exploring?
+Can OptiTrack, ultrasound, or phantom CAD provide better ground truth?
+Are there existing lab methods for this type of phantom registration problem?
+Speaker note:
+The next technical stage is markerless tracking and registration. I want to use Orbbec cameras to track the phantom surface, but the main challenge is how to establish ground truth for the internal tumor. I have considered EM tracking, but I am not sure if it is feasible or whether there are better approaches.
+Slide 10: Human Ethics Preparation
+Title:
+Preparing for Human Ethics Application
+Core message:
+We should start preparing the human ethics application early so that the user study is not delayed.
+Content:
+Items to prepare:
+Study aim and research questions.
+Participant population and recruitment plan.
+Inclusion and exclusion criteria.
+Participant task description.
+Study protocol and session duration.
+Risk assessment.
+Data collection plan.
+Data storage and privacy plan.
+Consent form and participant information sheet.
+Questionnaires and interview questions.
+Safety procedure for ultrasound/phantom interaction if applicable.
+Whether the study is low risk or requires full review.
+Whether the existing approved ethics can cover part of the work.
+Speaker note:
+Because the planned study involves human participants, I want to start thinking about the human ethics preparation early. I need to clarify which activities are already covered and what needs a new or amended application.
+Slide 11: Support Needed from the Team
+Title:
+Support Needed / Discussion
+Core message:
+I want to avoid duplicating work and make better use of existing resources in the group.
+Content:
+I would like advice or access to:
+Existing codebases related to MR guidance, tracking, ultrasound, OptiTrack, Orbbec, or registration.
+Existing datasets or phantom scans.
+Existing hardware setups.
+Existing calibration procedures.
+Previous ethics documents or user study protocols.
+Related student projects.
+Relevant people in the group working on similar problems.
+Existing MR visualization tools.
+Existing ultrasound guidance scripts or workflows.
+Prior results from Max’s work.
+Advice on IEEE VR 2027 positioning.
+Suggested closing question:
+“Before I build the next pipeline from scratch, are there existing resources, codebases, datasets, hardware setups, ethics documents, or related student projects that I should connect with?”
+Speaker note:
+I have realized through casual conversations that other people may be working on closely related problems. I want to ask the team what resources already exist so that I can build on them rather than starting from zero.
+Optional Final Slide: Supervisor Questions
+Title:
+Questions for Supervisor Feedback
+Include these questions:
+Is the literature review suitable for publication?
+What publication venue should I target?
+Should the review be systematic, scoping, or technical narrative?
+Is the 25-participant user study reasonable?
+Is IEEE VR 2027 a suitable target?
+What is the best ground-truth strategy for the embedded tumor phantom?
+Is EM tracking feasible or too complex for this setup?
+What existing resources should I use?
+When should we begin the human ethics application?
+Design instructions:
+Use minimal text per slide.
+Use diagrams where possible.
+Use tables only when they improve clarity.
+Keep the presentation suitable for 5–10 minutes.
+Put more detail in speaker notes than on slides.
+Use a professional academic visual style.
+Avoid marketing language.
+Avoid overly broad claims such as “clinically proven.”
+Use cautious wording: “technical feasibility,” “preliminary validation,” “controlled settings,” “clinical translation gap,” and “needs further validation.”
+Important message hierarchy:
+The talk should communicate:
+I have made strong progress on the literature review.
+The literature review may become a publishable output.
+The review directly supports my PhD direction.
+I am preparing a user study based on Max’s previous work.
+Ethics and milestones are being managed.
+The next technical work is markerless tracking and registration.
+Ground truth for the embedded tumor is the main technical uncertainty.
+I need supervisor input and group resources before building everything from scratch.
+
