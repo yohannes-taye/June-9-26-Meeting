@@ -608,7 +608,7 @@
                  SLIDE 2: RESEARCH DIRECTION
                  =========================================== -->
             <section class="slide content-slide" aria-label="Research Direction">
-                <!-- Speaker note: The central problem is that soft tissue deformation breaks the relationship between the physical anatomy and the virtual guidance information. My PhD is focused on tracking and registration methods that can maintain this alignment during guidance tasks. -->
+                <!-- Speaker note: The central problem is that soft tissue deformation breaks the relationship between the physical anatomy and the virtual guidance information. My PhD is focused on tracking and registration methods that can maintain this alignment during preoperative planning. -->
                 <div class="top-accent"></div>
                 <div class="slide-inner">
                     <div class="slide-header reveal">
@@ -761,14 +761,14 @@
             </section>
 
             <!-- ===========================================
-                 SLIDE 5: EXAMPLE STUDY — ZARGARZADEH ET AL. 2024
+                 SLIDE 5: EXAMPLE STUDY — ZARGARZADEH ET AL. 2024 (OVERVIEW)
                  =========================================== -->
             <section class="slide content-slide" aria-label="Example Study: AR-Based Tumor Localization">
                 <!-- Speaker note: This is one example of the types of studies included in the review. Zargarzadeh et al. developed an AR system integrated with the da Vinci Research Kit for breast surgery. They used a gelatin phantom with surface markers and an interpolation algorithm to track tumor movement during tissue deformation. The system achieved sub-centimeter accuracy, but was only tested under limited deformation. This is relevant because it is one of only two breast-specific studies in the review, and it highlights both the feasibility and the validation gaps in this area. -->
                 <div class="top-accent"></div>
                 <div class="slide-inner">
                     <div class="slide-header reveal">
-                        <h2>Example Study: AR Tumor Localization in Breast Surgery</h2>
+                        <h2>AR-Based Tumor Localization for Robot-Assisted Breast Surgery</h2>
                     </div>
                     <div class="slide-body">
                         <div class="two-col reveal reveal-delay-1">
@@ -801,7 +801,80 @@
             </section>
 
             <!-- ===========================================
-                 SLIDE 6: HOW LIT REVIEW SUPPORTS PHD
+                 SLIDE 6: EXAMPLE STUDY — EXPERIMENTAL SETUP
+                 =========================================== -->
+            <section class="slide content-slide" aria-label="Example Study: Experimental Setup">
+                <!-- Speaker note: This is the experimental setup used by Zargarzadeh et al. The dVRK endoscopic camera module captures the surgical scene from above. Ground truth cameras are positioned to verify the AR overlay accuracy. The gelatin breast phantom sits on the surgical table with surface tracking markers visible on top. This setup is relevant to our own planned phantom-based experiments. -->
+                <div class="top-accent"></div>
+                <div class="slide-inner">
+                    <div class="slide-header reveal">
+                        <h2>Example Study: Experimental Setup</h2>
+                    </div>
+                    <div class="slide-body">
+                        <div class="two-col reveal reveal-delay-1" style="align-items: start;">
+                            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                                <div style="background: var(--accent-bg); border: 1px solid var(--accent-border); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; max-height: 620px;">
+                                    <img src="images/image2.png" alt="Experimental setup showing dVRK with ECM cameras, ground truth cameras, and gelatin breast phantom" style="max-height: 600px; width: auto; object-fit: contain; padding: 12px;">
+                                </div>
+                                <p style="font-size: 18px; color: var(--text-tertiary); margin-top: 12px;">Zargarzadeh et al. (2024) &mdash; Experimental setup</p>
+                            </div>
+                            <div>
+                                <p class="col-label">Setup Components</p>
+                                <ul class="bullet-list" style="font-size: 22px;">
+                                    <li style="font-size: 22px;"><strong>ECM Cameras:</strong> da Vinci endoscopic camera module for surgical scene capture</li>
+                                    <li style="font-size: 22px;"><strong>Ground Truth Cameras:</strong> Independent stereo pair for AR overlay accuracy verification</li>
+                                    <li style="font-size: 22px;"><strong>Phantom:</strong> Transparent gelatin breast phantom with embedded 3D-printed tumor and surface markers</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <span class="slide-number">6</span>
+            </section>
+
+            <!-- ===========================================
+                 SLIDE 7: EXAMPLE STUDY — BRUNET ET AL. 2019
+                 =========================================== -->
+            <section class="slide content-slide" aria-label="Example Study: Physics-Based Deep Neural Networks for AR in Liver Surgery">
+                <!-- Speaker note: This is a second example from the review, showing a very different approach. Brunet et al. trained a U-Net on FEM simulations to predict volumetric deformations from sparse surface observations. The key result is that the network runs 500 times faster than the FEM solver — 3 ms versus 1550 ms — while achieving comparable accuracy. On an ex vivo human liver, they got 2.92 mm TRE. This is relevant because it demonstrates that learned models can replace physics solvers for real-time deformable registration, which is one of the core technical directions in the field. -->
+                <div class="top-accent"></div>
+                <div class="slide-inner">
+                    <div class="slide-header reveal">
+                        <h2>Physics-Based Deep Neural Networks for AR in Liver Surgery</h2>
+                    </div>
+                    <div class="slide-body">
+                        <div class="two-col reveal reveal-delay-1">
+                            <div>
+                                <p class="col-label">Study Overview</p>
+                                <ul class="bullet-list" style="font-size: 21px;">
+                                    <li style="font-size: 21px;"><strong>Aim:</strong> Real-time prediction of elastic organ deformations for AR guidance during hepatic surgery</li>
+                                    <li style="font-size: 21px;"><strong>Method:</strong> Modified U-Net maps sparse, partial surface point clouds to full volumetric deformations</li>
+                                    <li style="font-size: 21px;"><strong>Training:</strong> FEM simulations using hyperelastic Saint Venant-Kirchhoff model with immersed-boundary method</li>
+                                    <li style="font-size: 21px;"><strong>Validation:</strong> 1,000 synthetic samples + ex vivo human liver with RGB-D camera and CT ground truth</li>
+                                </ul>
+                                <p class="col-label" style="margin-top: 20px;">Key Results</p>
+                                <ul class="bullet-list" style="font-size: 21px;">
+                                    <li style="font-size: 21px;">Synthetic TRE: <strong>1.96 &plusmn; 3.46 mm</strong></li>
+                                    <li style="font-size: 21px;">Ex vivo liver TRE: <strong>2.92 mm</strong> (max 5.3 mm)</li>
+                                    <li style="font-size: 21px;">Inference: <strong>3 ms</strong> &mdash; 500&times; faster than FEM solver (1550 ms)</li>
+                                </ul>
+                                <p style="font-size: 18px; color: var(--text-tertiary); margin-top: 16px; font-style: italic;">Limitation: Assumes homogeneous material with fixed Poisson&rsquo;s ratio (0.49)</p>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 16px;">
+                                <p class="col-label">Registration prediction</p>
+                                <div style="flex: 1; background: var(--accent-bg); border: 1px solid var(--accent-border); border-radius: 8px; display: flex; align-items: center; justify-content: center; min-height: 380px; overflow: hidden;">
+                                    <img src="images/image3.png" alt="Brunet et al. 2019 — FEM mesh and deformation predictions showing liver volumetric registration" style="width: 100%; height: 100%; object-fit: contain; padding: 12px;">
+                                </div>
+                                <p style="font-size: 18px; color: var(--text-tertiary); text-align: right;">Brunet et al. (2019)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <span class="slide-number">7</span>
+            </section>
+
+            <!-- ===========================================
+                 SLIDE 8: HOW LIT REVIEW SUPPORTS PHD
                  =========================================== -->
             <section class="slide content-slide" aria-label="Literature gaps and PhD response">
                 <!-- Speaker note: The review is not only background work. It is helping define my research direction. The gaps around validation, user studies, markerless tracking, and ground truth are directly connected to the next stages of my PhD. -->
@@ -843,11 +916,11 @@
                         </table>
                     </div>
                 </div>
-                <span class="slide-number">6</span>
+                <span class="slide-number">8</span>
             </section>
 
             <!-- ===========================================
-                 SLIDE 7: PUBLICATION PLAN
+                 SLIDE 9: PUBLICATION PLAN
                  =========================================== -->
             <section class="slide content-slide" aria-label="Publication Plan">
                 <!-- Speaker note: I would like supervisor feedback on whether this review can become a publication. The draft already has a strong technical basis, but it needs cleanup, consistency, and a clearer publication strategy. -->
@@ -878,11 +951,11 @@
                         </div>
                     </div>
                 </div>
-                <span class="slide-number">7</span>
+                <span class="slide-number">9</span>
             </section>
 
             <!-- ===========================================
-                 SLIDE 8: USER STUDY PREPARATION
+                 SLIDE 10: USER STUDY PREPARATION
                  =========================================== -->
             <section class="slide content-slide" aria-label="User Study Preparation">
                 <!-- Speaker note: The practical experimental progress is focused on preparing the user study based on Max's previous ultrasound-to-tumor guidance work. I have revised the software and want to plan a 25-participant study that can become a strong research output, potentially for IEEE VR 2027. -->
@@ -924,63 +997,11 @@
                         </div>
                     </div>
                 </div>
-                <span class="slide-number">8</span>
+                <span class="slide-number">10</span>
             </section>
 
             <!-- ===========================================
-                 SLIDE 9: ETHICS & MILESTONES
-                 =========================================== -->
-            <section class="slide content-slide" aria-label="Ethics and Milestone Status">
-                <!-- Speaker note: I also want to update the team on my milestone requirements. The literature review, ethics, user study preparation, and technical pipeline are all moving forward, but I need advice on what should be prioritized for the next milestone and what evidence I should prepare. -->
-                <div class="top-accent"></div>
-                <div class="slide-inner">
-                    <div class="slide-header reveal">
-                        <h2>Ethics and Milestone Status</h2>
-                    </div>
-                    <div class="slide-body">
-                        <table class="status-table reveal reveal-delay-1">
-                            <thead>
-                                <tr>
-                                    <th style="width: 28%;">Item</th>
-                                    <th style="width: 30%;">Status</th>
-                                    <th>Next Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Literature review</td>
-                                    <td><span class="status-badge badge-progress">In progress</span></td>
-                                    <td>Complete synthesis; prepare publication plan</td>
-                                </tr>
-                                <tr>
-                                    <td>Ethics</td>
-                                    <td><span class="status-badge badge-approved">Approved (includes my name)</span></td>
-                                    <td>Confirm scope and coverage</td>
-                                </tr>
-                                <tr>
-                                    <td>User study</td>
-                                    <td><span class="status-badge badge-progress">Preparing</span></td>
-                                    <td>Finalize protocol, metrics, participant plan</td>
-                                </tr>
-                                <tr>
-                                    <td>Technical pipeline</td>
-                                    <td><span class="status-badge badge-planning">Planning</span></td>
-                                    <td>Build initial pipeline; solve ground-truth strategy</td>
-                                </tr>
-                                <tr>
-                                    <td>Human ethics</td>
-                                    <td><span class="status-badge badge-planning">Needs preparation</span></td>
-                                    <td>Start application planning early</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <span class="slide-number">9</span>
-            </section>
-
-            <!-- ===========================================
-                 SLIDE 10: NEXT TECHNICAL PIPELINE
+                 SLIDE 11: NEXT TECHNICAL PIPELINE
                  =========================================== -->
             <section class="slide content-slide" aria-label="Next Technical Pipeline">
                 <!-- Speaker note: The next technical stage is markerless tracking and registration. I want to use Orbbec cameras to track the phantom surface, but the main challenge is how to establish ground truth for the internal tumor. I have considered EM tracking, but I am not sure if it is feasible or whether there are better approaches. -->
@@ -1027,11 +1048,83 @@
                         </div>
                     </div>
                 </div>
-                <span class="slide-number">10</span>
+                <span class="slide-number">11</span>
             </section>
 
             <!-- ===========================================
-                 SLIDE 11: DISCUSSION & QUESTIONS
+                 SLIDE 12: MILESTONE STATUS
+                 =========================================== -->
+            <section class="slide content-slide" aria-label="Milestone Status">
+                <!-- Speaker note: I also want to update the team on my milestone requirements. The literature review, ethics, user study preparation, and technical pipeline are all moving forward, but I need advice on what should be prioritized for the next milestone and what evidence I should prepare. -->
+                <div class="top-accent"></div>
+                <div class="slide-inner">
+                    <div class="slide-header reveal">
+                        <h2>Milestone Status</h2>
+                    </div>
+                    <div class="slide-body">
+                        <table class="status-table reveal reveal-delay-1">
+                            <thead>
+                                <tr>
+                                    <th style="width: 45%;">Milestone</th>
+                                    <th style="width: 20%;">Status</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Health and Safety</td>
+                                    <td><span class="status-badge badge-planning">Pending</span></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>Full thesis proposal</td>
+                                    <td><span class="status-badge badge-planning">Pending</span></td>
+                                    <td>Approval by Confirmation Review Committee</td>
+                                </tr>
+                                <tr>
+                                    <td>Substantial written work</td>
+                                    <td><span class="status-badge badge-progress">In progress</span></td>
+                                    <td>Literature review draft underway</td>
+                                </tr>
+                                <tr>
+                                    <td>Ethics approval</td>
+                                    <td><span class="status-badge badge-approved">Approved</span></td>
+                                    <td>Approved ethics includes my name</td>
+                                </tr>
+                                <tr>
+                                    <td>Confirmation presentation</td>
+                                    <td><span class="status-badge badge-planning">Pending</span></td>
+                                    <td>Oral presentation to Committee</td>
+                                </tr>
+                                <tr>
+                                    <td>Attend 10+ seminars</td>
+                                    <td><span class="status-badge badge-progress">In progress</span></td>
+                                    <td>Tuesday/Wednesday seminars</td>
+                                </tr>
+                                <tr>
+                                    <td>Literature review on real-time non-rigid registration</td>
+                                    <td><span class="status-badge badge-progress">In progress</span></td>
+                                    <td>Draft with 55 studies synthesized</td>
+                                </tr>
+                                <tr>
+                                    <td>Dynamic tracking algorithm with 3D point cloud</td>
+                                    <td><span class="status-badge badge-planning">Planning</span></td>
+                                    <td>Orbbec camera pipeline</td>
+                                </tr>
+                                <tr>
+                                    <td>Pilot user study on phantom tissue</td>
+                                    <td><span class="status-badge badge-progress">Preparing</span></td>
+                                    <td>25-participant study planned</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <span class="slide-number">12</span>
+            </section>
+
+            <!-- ===========================================
+                 SLIDE 13: DISCUSSION & QUESTIONS
                  =========================================== -->
             <section class="slide content-slide" aria-label="Discussion and Questions">
                 <!-- Speaker note: I have realized through casual conversations that other people may be working on closely related problems. I want to ask the team what resources already exist so that I can build on them rather than starting from zero. These are the main questions I would like supervisor input on. I want to leave time for discussion. -->
@@ -1066,7 +1159,7 @@
                         </div>
                     </div>
                 </div>
-                <span class="slide-number">11</span>
+                <span class="slide-number">13</span>
             </section>
 
         </main>
