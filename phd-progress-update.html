@@ -599,7 +599,12 @@
                         <li>Next technical pipeline</li>
                         <li>Support needed from the team</li>
                     </ul>
-                    <p class="meta reveal">University of Auckland &middot; Supervisor Meeting &middot; June 2026</p>
+                    <div class="meta reveal" style="display: flex; flex-direction: column; gap: 4px;">
+                        <span>Yohannes (Lali) Taye</span>
+                        <span>Auckland Bioengineering Institute &middot; University of Auckland</span>
+                        <span>Supervisor Meeting</span>
+                        <span>9 June 2026</span>
+                    </div>
                 </div>
                 <span class="slide-number">1</span>
             </section>
@@ -683,7 +688,7 @@
                             </div>
                             <span class="prisma-arrow">&rarr;</span>
                             <div class="prisma-box">
-                                <span class="num">115</span>
+                                <span class="num">184</span>
                                 <span class="label">Full texts assessed</span>
                             </div>
                             <span class="prisma-arrow">&rarr;</span>
@@ -782,7 +787,7 @@
                                 <p class="col-label" style="margin-top: 20px;">Key Results</p>
                                 <ul class="bullet-list" style="font-size: 21px;">
                                     <li style="font-size: 21px;">Initial overlay accuracy: <strong>6.37 &plusmn; 1.23 mm</strong> distance error</li>
-                                    <li style="font-size: 21px;">RMSE under deformation: <strong>4.18&ndash;4.83 mm</strong> (near/mid/far from tumor)</li>
+                                    <li style="font-size: 21px;">RMSE under deformation: <strong>4.39 mm</strong> (near), <strong>4.83 mm</strong> (mid), <strong>4.18 mm</strong> (far from tumor)</li>
                                     <li style="font-size: 21px;">Sub-centimeter tracking maintained during simulated deformation</li>
                                 </ul>
                                 <p style="font-size: 18px; color: var(--text-tertiary); margin-top: 16px; font-style: italic;">Limitation: Not tested under large deformations (phantom rupture risk)</p>
@@ -850,13 +855,13 @@
                                     <li style="font-size: 21px;"><strong>Aim:</strong> Real-time prediction of elastic organ deformations for AR guidance during hepatic surgery</li>
                                     <li style="font-size: 21px;"><strong>Method:</strong> Modified U-Net maps sparse, partial surface point clouds to full volumetric deformations</li>
                                     <li style="font-size: 21px;"><strong>Training:</strong> FEM simulations using hyperelastic Saint Venant-Kirchhoff model with immersed-boundary method</li>
-                                    <li style="font-size: 21px;"><strong>Validation:</strong> 1,000 synthetic samples + ex vivo human liver with RGB-D camera and CT ground truth</li>
+                                    <li style="font-size: 21px;"><strong>Validation:</strong> 1,000 synthetic samples (800 train, 200 validation) + ex vivo human liver with RGB-D and CT ground truth</li>
                                 </ul>
                                 <p class="col-label" style="margin-top: 20px;">Key Results</p>
                                 <ul class="bullet-list" style="font-size: 21px;">
                                     <li style="font-size: 21px;">Synthetic TRE: <strong>1.96 &plusmn; 3.46 mm</strong></li>
                                     <li style="font-size: 21px;">Ex vivo liver TRE: <strong>2.92 mm</strong> (max 5.3 mm)</li>
-                                    <li style="font-size: 21px;">Inference: <strong>3 ms</strong> &mdash; 500&times; faster than FEM solver (1550 ms)</li>
+                                    <li style="font-size: 21px;">Inference: <strong>3 ms</strong> &mdash; ~100&ndash;500&times; faster than conventional FEM</li>
                                 </ul>
                                 <p style="font-size: 18px; color: var(--text-tertiary); margin-top: 16px; font-style: italic;">Limitation: Assumes homogeneous material with fixed Poisson&rsquo;s ratio (0.49)</p>
                             </div>
@@ -977,22 +982,32 @@
                             <span class="pipeline-arrow">&rarr;</span>
                             <span class="pipeline-step">Performance metrics</span>
                         </div>
-                        <div class="two-col reveal reveal-delay-2" style="margin-top: 20px;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; margin-top: 20px;" class="reveal reveal-delay-2">
                             <div>
                                 <p class="col-label">Study Plan</p>
-                                <ul class="bullet-list">
-                                    <li>~25 participants</li>
-                                    <li>Software revised from previous version</li>
-                                    <li>Publication target: IEEE VR 2027</li>
+                                <ul class="bullet-list" style="font-size: 21px;">
+                                    <li style="font-size: 21px;">~25 participants</li>
+                                    <li style="font-size: 21px;">Software revised from previous version</li>
+                                    <li style="font-size: 21px;">Publication target: IEEE VR 2027</li>
+                                </ul>
+                                <p class="col-label" style="margin-top: 20px;">Evaluation Metrics</p>
+                                <ul class="bullet-list" style="font-size: 21px;">
+                                    <li style="font-size: 21px;">Tumor localization &amp; guidance accuracy</li>
+                                    <li style="font-size: 21px;">Task completion time, path deviation</li>
+                                    <li style="font-size: 21px;">Usability, confidence, cognitive workload</li>
                                 </ul>
                             </div>
-                            <div>
-                                <p class="col-label">Evaluation Metrics</p>
-                                <ul class="bullet-list">
-                                    <li>Tumor localization &amp; guidance accuracy</li>
-                                    <li>Task completion time, path deviation</li>
-                                    <li>Usability, confidence, cognitive workload</li>
-                                </ul>
+                            <div style="display: flex; flex-direction: column; gap: 8px;">
+                                <p class="col-label">Full Setup</p>
+                                <div style="height: 420px; background: var(--accent-bg); border: 1px solid var(--accent-border); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                                    <img src="images/study_wideshot.jpg" alt="Full experimental setup with OptiTrack cameras, monitor, silicone phantom, calibration board, and HoloLens" style="max-width: 100%; max-height: 100%; object-fit: contain; padding: 8px;">
+                                </div>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 8px;">
+                                <p class="col-label">Phantom Close-up</p>
+                                <div style="height: 420px; background: var(--accent-bg); border: 1px solid var(--accent-border); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                                    <img src="images/study_closeup.png" alt="Close-up of silicone phantom with fiducial markers and OptiTrack rigid body tool" style="max-width: 100%; max-height: 100%; object-fit: contain; padding: 8px;">
+                                </div>
                             </div>
                         </div>
                     </div>
