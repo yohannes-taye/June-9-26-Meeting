@@ -899,23 +899,19 @@
                             <tbody>
                                 <tr>
                                     <td>Only 7% of studies report formal user feedback; no validated cognitive-load assessment</td>
-                                    <td>25-participant user study with usability questionnaires and NASA-TLX workload measures</td>
+                                    <td>Design real user studies with real surgeons, including usability questionnaires and NASA-TLX workload measures</td>
                                 </tr>
                                 <tr>
-                                    <td>Breast-region and tumor-guidance underexplored (2 of 55 studies)</td>
-                                    <td>Ultrasound-to-tumor guidance with silicone phantom, targeting breast-conserving surgery context</td>
+                                    <td>Deformable tracking and registration for breast tumor localization underexplored (2 of 55 studies)</td>
+                                    <td>Explore more literature in this area; my PhD directly contributes to this knowledge base</td>
                                 </tr>
                                 <tr>
                                     <td>Markerless or less marker-dependent tracking approaches needed</td>
                                     <td>Orbbec RGB-D camera pipeline for surface sensing without rigid-body markers</td>
                                 </tr>
                                 <tr>
-                                    <td>In vivo ground truth for deformable tissue is rare; validation mostly phantom/simulation</td>
-                                    <td>Embedded tumor phantom with multiple ground-truth strategies (CT, OptiTrack, US, CAD)</td>
-                                </tr>
-                                <tr>
-                                    <td>Few end-to-end acquisition-to-display latency reports</td>
-                                    <td>Full pipeline latency measurement from Orbbec capture to MR display</td>
+                                    <td>In vivo ground truth for deformable tissue is rare; validation mostly transparent phantom/MRI/stereo X-RAY/or simulation</td>
+                                    <td>Yet to be investigated; current approaches are not feasible and/or require expensive equipment</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -945,13 +941,8 @@
                                 </ul>
                             </div>
                             <div>
-                                <p class="col-label reveal">Work Needed Before Submission</p>
-                                <ul class="bullet-list">
-                                    <li class="reveal reveal-delay-1">Refine and strengthen synthesis across all 55 included studies</li>
-                                    <li class="reveal reveal-delay-2">Add final PRISMA flow diagram with full-text exclusion reasons</li>
-                                    <li class="reveal reveal-delay-3">Complete publication trends and geographic distribution sections</li>
-                                    <li class="reveal reveal-delay-4">Clarify framing (systematic vs. scoping vs. technical review) and identify venue</li>
-                                </ul>
+                                <p class="col-label reveal">Next Steps</p>
+                                <p class="reveal reveal-delay-1" style="font-size: 24px; color: var(--text-secondary); padding: 20px 0; line-height: 1.6;">Pending feedback from supervisors</p>
                             </div>
                         </div>
                     </div>
@@ -1041,7 +1032,7 @@
                             <div>
                                 <p class="col-label">Main Challenge: Ground Truth</p>
                                 <p style="font-size: 22px; color: var(--text-secondary); line-height: 1.5;">
-                                    The embedded tumor is not externally visible. The review found that in vivo ground truth for deformable tissue is rare &mdash; validation is concentrated in phantom (~12 studies) and in-silico (~6 studies) settings.
+                                    Ground truth for deformable tissue is rare. The main challenge is establishing ground truth for the location of a tumor inside a deformable realistic phantom that is not visible from the surface.
                                 </p>
                                 <p style="font-size: 21px; color: var(--text-secondary); margin-top: 14px; line-height: 1.5;">
                                     <strong style="color: var(--text-primary);">EM tracking</strong> is one idea, but concerns: calibration complexity, interference from surrounding equipment, multi-coordinate-frame integration.
@@ -1053,7 +1044,6 @@
                                     <li style="font-size: 21px;">CT/MRI scan of phantom for tumor geometry</li>
                                     <li style="font-size: 21px;">OptiTrack-tracked probes for reference points</li>
                                     <li style="font-size: 21px;">Ultrasound localization vs. known geometry</li>
-                                    <li style="font-size: 21px;">Manufacturer CAD / fiducial markers</li>
                                 </ul>
                                 <p class="col-label" style="margin-top: 16px;">Literature Benchmark</p>
                                 <p style="font-size: 20px; color: var(--text-secondary); line-height: 1.4;">

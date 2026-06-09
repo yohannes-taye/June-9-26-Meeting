@@ -76,15 +76,13 @@ This demonstrates that learned models can effectively replace physics solvers fo
 
 The review is not just background work — it directly informs my research direction by identifying specific gaps that my PhD can address.
 
-The review found that only 7% of studies include formal user feedback, and no study uses validated cognitive-load instruments. My planned 25-participant user study with usability questionnaires and NASA-TLX addresses this directly.
+The review found that only 7% of studies include formal user feedback, and no study uses validated cognitive-load instruments. To address this, I want to design real user studies with real surgeons, including usability questionnaires and NASA-TLX workload measures.
 
-Breast-region applications are underexplored, with only 2 of 55 studies. My ultrasound-to-tumour guidance work with a silicone phantom targets this gap in the context of breast-conserving surgery.
+Deformable tracking and registration for breast tumour localisation is underexplored, with only 2 of 55 studies. I plan to explore more literature in this area, and my PhD directly contributes to this knowledge base.
 
 The review identifies a need for markerless or less marker-dependent tracking. My Orbbec RGB-D camera pipeline for surface sensing without rigid-body markers responds to this.
 
-In vivo ground truth for deformable tissue is rare. My approach uses an embedded tumour phantom with multiple ground-truth strategies including CT, OptiTrack, ultrasound, and manufacturer CAD data.
-
-Finally, very few studies report end-to-end acquisition-to-display latency. I plan to measure the full pipeline latency from Orbbec capture through to the MR display.
+Ground truth for deformable tissue is rare — validation mostly relies on transparent phantoms, MRI, stereo X-ray, or simulation. This is yet to be investigated, since current approaches are not feasible and/or require expensive equipment.
 
 ---
 
@@ -92,7 +90,7 @@ Finally, very few studies report end-to-end acquisition-to-display latency. I pl
 
 I'd like supervisor feedback on whether the literature review can become a publishable paper. The draft is substantially complete — abstract, introduction, methods, results, discussion, and conclusion sections are all written. The results cover sensing modalities, biomechanical modelling, registration, validation, real-time performance, and MR/AR integration across 55 included studies.
 
-Before submission, the work needs: refinement and strengthening of the synthesis, a final PRISMA flow diagram with complete full-text exclusion reasons, publication trends and geographic distribution sections, and a decision on framing — whether it should be positioned as a systematic review, scoping review, or technical review — along with identification of a target venue.
+Next steps are pending feedback from supervisors on framing, venue, and whether the review is ready or needs further work before submission.
 
 ---
 
@@ -110,11 +108,11 @@ The longer-term publication target is IEEE VR 2027, depending on study design an
 
 The next technical stage is building an initial markerless tracking and registration pipeline. The plan is to use Orbbec cameras to capture the phantom surface as a point cloud or depth map, register the live surface against a known preoperative model, estimate the embedded tumour position, and visualise the guidance in the MR system.
 
-The main technical challenge is ground truth. The embedded tumour inside the phantom is not externally visible, so establishing an independent reference for where the tumour actually is during deformation is difficult. The review confirmed this is a widespread problem — validation is concentrated in phantom and simulation settings precisely because ground truth is hard to obtain.
+The main technical challenge is establishing ground truth. Ground truth for deformable tissue is rare. The core problem is determining the location of a tumour inside a deformable realistic phantom when it is not visible from the surface.
 
 I've considered electromagnetic tracking as one option, but there are concerns about calibration complexity, interference from surrounding equipment, and the difficulty of integrating EM coordinate frames with the camera, OptiTrack, ultrasound, and MR coordinate systems.
 
-Alternative approaches include CT or MRI scanning the phantom for tumour geometry, using OptiTrack-tracked probes, ultrasound localisation against known geometry, manufacturer CAD data, or fiducial markers built into the phantom. I'd like supervisor input on which approach is most feasible.
+Alternative approaches include CT or MRI scanning the phantom for tumour geometry, using OptiTrack-tracked probes, or ultrasound localisation against known geometry. I'd like supervisor input on which approach is most feasible.
 
 For context, the reviewed systems report TRE of 0.73 to 4.55 mm in phantom settings and end-to-end latency of 159 to 337 ms — these are the benchmarks to match or improve upon.
 
